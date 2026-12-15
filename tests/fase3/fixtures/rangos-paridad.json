@@ -1,0 +1,52 @@
+{
+  "casosValidos": [
+    {
+      "nombre": "Lectura 1.° B MINEDU 7 preguntas (3 niveles con 7/7 en nivel superior)",
+      "dominio": { "minCent": 0, "maxCent": 700 },
+      "niveles": [
+        { "orden": 1, "nombre": "Inicio", "abreviatura": "I", "infCent": 0, "supCent": 400 },
+        { "orden": 2, "nombre": "Proceso", "abreviatura": "P", "infCent": 400, "supCent": 600 },
+        { "orden": 3, "nombre": "Logrado", "abreviatura": "L", "infCent": 600, "supCent": 700 }
+      ]
+    },
+    {
+      "nombre": "Escritura 6.° MINEDU rúbrica 3 letras [1.00, 3.00]",
+      "dominio": { "minCent": 100, "maxCent": 300 },
+      "niveles": [
+        { "orden": 1, "nombre": "Inicio", "abreviatura": "I", "infCent": 100, "supCent": 150 },
+        { "orden": 2, "nombre": "Proceso", "abreviatura": "P", "infCent": 150, "supCent": 250 },
+        { "orden": 3, "nombre": "Logrado", "abreviatura": "L", "infCent": 250, "supCent": 300 }
+      ]
+    }
+  ],
+  "casosInvalidos": [
+    {
+      "nombre": "CL-1 Solapamiento entre Proceso y Logrado",
+      "errorEsperado": "RANGOS_SOLAPADOS",
+      "dominio": { "minCent": 0, "maxCent": 1800 },
+      "niveles": [
+        { "orden": 1, "nombre": "Inicio", "abreviatura": "I", "infCent": 0, "supCent": 1100 },
+        { "orden": 2, "nombre": "Proceso", "abreviatura": "P", "infCent": 1100, "supCent": 1500 },
+        { "orden": 3, "nombre": "Logrado", "abreviatura": "L", "infCent": 1400, "supCent": 1800 }
+      ]
+    },
+    {
+      "nombre": "CL-2 Hueco entre 13.00 y 14.00",
+      "errorEsperado": "HUECO_ENTRE_NIVELES",
+      "dominio": { "minCent": 0, "maxCent": 2000 },
+      "niveles": [
+        { "orden": 1, "nombre": "Inicio", "abreviatura": "I", "infCent": 0, "supCent": 1300 },
+        { "orden": 2, "nombre": "Logrado", "abreviatura": "L", "infCent": 1400, "supCent": 2000 }
+      ]
+    },
+    {
+      "nombre": "Hueco al final del dominio",
+      "errorEsperado": "HUECO_FINAL",
+      "dominio": { "minCent": 0, "maxCent": 2000 },
+      "niveles": [
+        { "orden": 1, "nombre": "Inicio", "abreviatura": "I", "infCent": 0, "supCent": 1000 },
+        { "orden": 2, "nombre": "Logrado", "abreviatura": "L", "infCent": 1000, "supCent": 1800 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Constitución de Mapcolor — Principios Innegociables
+
+1. **Stack Inmutable**: Frontend en React + TypeScript (`strict: true`) desplegado como PWA en Cloudflare Pages; Backend y Auth/RBAC en Supabase (PostgreSQL + RLS); almacenamiento offline en Service Worker + IndexedDB; exportación nativa a Excel (`.xlsx`) y PDF.
+2. **Agnóstico al Nivel, Área y Escala**: Prohibido quemar (*hardcodear*) nombres de áreas, número de preguntas, criterios o umbrales en el código. Todo instrumento (Primaria o Secundaria, Motor A por Ítems o Motor B por Criterios) se define como configuración en base de datos, inc
+luyendo rangos editables para Inicio, Proceso, Logrado, Destacado o escalas personalizadas.
+3. **Offline-First en el Aula**: El registro de respuestas en celular, tableta o PC escribe primero en IndexedDB con cola de sincronización idempotente (`client_mutation_id`). Ningún docente pierde registros por falta de internet en clase; al reconectar, la app sincroniza automáticamente con Supabase.
+4. **Seguridad y Privilegios (RBAC + RLS)**: Los criterios de evaluación, instrumentos y umbrales de logro solo pueden ser creados o modificados por usuarios con privilegios (Administrador / Director / Coordinador Pedagógico). Cada docente solo accede y registra notas en las aulas/secciones que tiene asignadas mediante Row Level Security (RLS) en PostgreSQL.
+5. **Motor Analítico Puro y Trazable**: Todo cálculo de mapa de calor (por estudiante, por pregunta/criterio y resumen porcentual del aula) y generación de gráficos vive en funciones puras testeadas, desacopladas de los componentes React y reutilizadas idénticamente en pantalla, Excel y PDF.
+6. **Disciplina SDD y Test-First**: Ningún código se implementa sin su requisito `RF-x` en notación EARS en `spec.md`, diseño en `plan.md`, tarea verificable en `tasks.md` y pruebas automatizadas en verde antes de pasar a la siguiente tarea.
