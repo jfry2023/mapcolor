@@ -77,19 +77,17 @@ export function crearApiInstrumentosSupabase(
     },
 
     async publicarInstrumento(instrumentoId) {
-      const { error } = await cliente
-        .from('instrumentos')
-        .update({ estado: 'PUBLICADO' })
-        .eq('id', instrumentoId);
+      const { error } = await cliente.rpc('publicar_instrumento', {
+        p_instrumento_id: instrumentoId,
+      });
       if (error !== null) return err({ codigo: 'ERROR_API_INSTRUMENTOS', mensaje: error.message });
       return ok(undefined);
     },
 
     async cerrarInstrumento(instrumentoId) {
-      const { error } = await cliente
-        .from('instrumentos')
-        .update({ estado: 'CERRADO' })
-        .eq('id', instrumentoId);
+      const { error } = await cliente.rpc('cerrar_instrumento', {
+        p_instrumento_id: instrumentoId,
+      });
       if (error !== null) return err({ codigo: 'ERROR_API_INSTRUMENTOS', mensaje: error.message });
       return ok(undefined);
     },
@@ -107,14 +105,24 @@ export function crearApiInstrumentosSupabase(
     },
 
     async duplicarInstrumentoComoVersion(instrumentoId) {
-      const { data, error } = await cliente.rpc('duplicar_instrumento_como_version', {
+      const { data, error } = await cliente.rpc('duplicar_instrumento', {
         p_instrumento_id: instrumentoId,
       });
-      if (error !== null || data === null || typeof data !== 'object') {
+      if (error !== null || data === null) {
         return err({
           codigo: 'ERROR_API_INSTRUMENTOS',
           mensaje: error?.message ?? 'No se pudo duplicar el instrumento.',
         });
+      }
+      if (typeof data === 'string') {
+        const consulta = await cliente.from('instrumentos').select('*').eq('id', data).single();
+        if (consulta.error !== null || consulta.data === null) {
+          return err({
+            codigo: 'ERROR_API_INSTRUMENTOS',
+            mensaje: consulta.error?.message ?? 'No se pudo leer el instrumento duplicado.',
+          });
+        }
+        return ok(aInstrumentoResumen(consulta.data));
       }
       return ok(aInstrumentoResumen(data as Record<string, unknown>));
     },

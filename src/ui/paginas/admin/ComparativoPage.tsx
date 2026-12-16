@@ -9,6 +9,7 @@ export interface PropsComparativoPage {
   readonly comparativoSecciones: ResultadoComparativoSecciones | null;
   readonly comparativoGrupos?: ResultadoComparativoGrupos | null;
   readonly onExportarExcel?: () => void;
+  readonly onExportarPdf?: () => void;
 }
 
 /**
@@ -20,20 +21,32 @@ export function ComparativoPage({
   comparativoSecciones,
   comparativoGrupos = null,
   onExportarExcel,
+  onExportarPdf,
 }: PropsComparativoPage): JSX.Element {
   return (
     <section className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-xl font-bold text-slate-900">{titulo}</h1>
-        {onExportarExcel !== undefined && (
-          <button
-            type="button"
-            onClick={onExportarExcel}
-            className="rounded-lg bg-teal-700 px-3 py-1.5 text-sm font-semibold text-white"
-          >
-            Exportar comparativo Excel
-          </button>
-        )}
+        <div className="flex flex-wrap gap-2">
+          {onExportarExcel !== undefined && (
+            <button
+              type="button"
+              onClick={onExportarExcel}
+              className="rounded-lg bg-teal-700 px-3 py-1.5 text-sm font-semibold text-white"
+            >
+              Exportar comparativo Excel
+            </button>
+          )}
+          {onExportarPdf !== undefined && (
+            <button
+              type="button"
+              onClick={onExportarPdf}
+              className="rounded-lg border border-teal-700 bg-white px-3 py-1.5 text-sm font-semibold text-teal-800 hover:bg-teal-50"
+            >
+              Exportar comparativo PDF
+            </button>
+          )}
+        </div>
       </div>
 
       {comparativoSecciones !== null && (

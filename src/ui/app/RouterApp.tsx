@@ -3,6 +3,7 @@ import { PanelAdminConectado, type RutaAdmin } from '../paginas/admin/PanelAdmin
 import { InvitacionesPendientesPage } from '../paginas/auth/InvitacionesPendientesPage';
 import { LoginPage } from '../paginas/auth/LoginPage';
 import { SeleccionInstitucionPage } from '../paginas/auth/SeleccionInstitucionPage';
+import { PanelDocenteConectado } from '../paginas/docente/PanelDocenteConectado';
 import { useSesion } from './ProveedorSesion';
 
 export interface PropsRouterApp {
@@ -90,24 +91,17 @@ export function RouterApp({ rutaInicial = '/' }: PropsRouterApp): JSX.Element {
   const instActiva = estado.instituciones.find((i) => i.id === estado.institucionActivaId);
   const nombreInst = instActiva?.nombre ?? estado.institucionActivaId;
 
-  if (rolActivo === 'DOCENTE') {
+  if (rolActivo === 'DOCENTE' && estado.usuarioId !== null) {
     // Un DOCENTE nunca ve enlaces ni vistas /admin/* (RF-11.5)
     return (
-      <div className="min-h-screen bg-slate-50">
-        <header className="flex items-center justify-between border-b bg-white px-4 py-3">
-          <span className="font-bold text-teal-800">Mapcolor · Panel Docente ({nombreInst})</span>
-          <button
-            type="button"
-            onClick={() => onCerrarSesion?.()}
-            className="text-xs font-medium text-slate-600 hover:text-slate-900"
-          >
-            Cerrar sesión
-          </button>
-        </header>
-        <main className="mx-auto max-w-5xl p-4">
-          <h1 className="text-lg font-semibold text-slate-900">Mis aulas asignadas</h1>
-        </main>
-      </div>
+      <PanelDocenteConectado
+        usuarioId={estado.usuarioId}
+        usuarioEmail={estado.email ?? ''}
+        institucionId={estado.institucionActivaId}
+        institucionNombre={nombreInst}
+        {...(clienteSupabase !== undefined ? { clienteSupabase } : {})}
+        {...(onCerrarSesion !== undefined ? { onCerrarSesion } : {})}
+      />
     );
   }
 

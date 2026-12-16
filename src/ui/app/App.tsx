@@ -192,6 +192,10 @@ export function App(): JSX.Element {
     void servicioAuth.aceptarInvitacion(membresiaId).then((res) => {
       if (!res.ok) {
         setErrorGlobal(res.error.mensaje);
+        return;
+      }
+      if (estado.usuarioId !== null) {
+        void cargarContextoUsuario(estado.usuarioId, estado.email ?? '');
       }
     });
   };

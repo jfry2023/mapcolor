@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import type { AreaId, GradoId, NivelId, PeriodoId } from '../../../dominio';
+import type { AreaId, AulaId, GradoId, InstrumentoId, NivelId, PeriodoId } from '../../../dominio';
 import {
   consolidarEvaluaciones,
   type FiltroConsolidado,
@@ -17,6 +17,10 @@ export interface PropsConsolidadosPage {
   readonly areas: ReadonlyArray<OpcionFiltro<AreaId>>;
   readonly grados: ReadonlyArray<OpcionFiltro<GradoId>>;
   readonly registros: ReadonlyArray<RegistroEvaluacionConsolidado>;
+  readonly onVerMapaCalor?: (entrada: {
+    readonly aulaId: AulaId;
+    readonly instrumentoId: InstrumentoId;
+  }) => void;
 }
 
 /**
@@ -28,6 +32,7 @@ export function ConsolidadosPage({
   areas,
   grados,
   registros,
+  onVerMapaCalor,
 }: PropsConsolidadosPage): JSX.Element {
   const [periodoId, setPeriodoId] = useState<PeriodoId | ''>('');
   const [nivelId, setNivelId] = useState<NivelId | ''>('');
@@ -108,11 +113,30 @@ export function ConsolidadosPage({
 
       <ul className="divide-y rounded-xl border border-slate-200 bg-white">
         {filtrados.map((reg) => (
-          <li key={`${reg.aulaId}-${reg.instrumentoId}`} className="flex items-center justify-between p-4 text-sm">
-            <span className="font-semibold text-slate-900">{reg.etiquetaAula}</span>
-            <span className="text-xs text-slate-600">
-              Evaluados completos: {reg.resultado.resumenAula.completos} / {reg.resultado.resumenAula.totalActivos}
-            </span>
+          <li
+            key={`${reg.aulaId}-${reg.instrumentoId}`}
+            className="flex flex-wrap items-center justify-between gap-3 p-4 text-sm"
+          >
+            <div>
+              <span className="font-semibold text-slate-900">{reg.etiquetaAula}</span>
+              <p className="text-xs text-slate-600">
+                Evaluados completos: {reg.resultado.resumenAula.completos} /{' '}
+                {reg.resultado.resumenAula.totalActivos} · Incompletos:{' '}
+                {reg.resultado.resumenAula.incompletos} · Sin evaluar:{' '}
+                {reg.resultado.resumenAula.sinEvaluar}
+              </p>
+            </div>
+            {onVerMapaCalor !== undefined && (
+              <button
+                type="button"
+                onClick={() =>
+                  onVerMapaCalor({ aulaId: reg.aulaId, instrumentoId: reg.instrumentoId })
+                }
+                className="rounded-lg border border-teal-700 px-3 py-1.5 text-xs font-semibold text-teal-800 hover:bg-teal-50"
+              >
+                Ver mapa de calor (solo lectura)
+              </button>
+            )}
           </li>
         ))}
       </ul>
